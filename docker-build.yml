@@ -1,0 +1,23 @@
+---
+- name: clone a git repo and run inside docker.sh file
+  hosts: localhost
+  tasks:
+
+    - name: remove existing repo
+      shell: sudo rm -rf /home/ubuntu/bash
+
+    - name: clone the script repo
+      shell: git clone https://github.com/adya1554/bash.git
+      args:
+        chdir: /home/ubuntu/
+
+    - name: give permission to docker.sh
+      shell: chmod 744 docker.sh
+      args:
+        chdir: /home/ubuntu/bash
+
+    - name: build docker image
+      shell: ./docker.sh
+      args:
+        chdir: /home/ubuntu/bash
+

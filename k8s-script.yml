@@ -1,0 +1,24 @@
+---
+- name: clone a git repo and run inside docker.sh file
+  hosts: deploy
+  become: yes
+  tasks:
+
+    - name: remove existing repo
+      shell: rm -rf /home/ubuntu/bash
+
+    - name: clone the script repo
+      shell: git clone https://github.com/adya1554/bash.git
+      args:
+        chdir: /home/ubuntu/
+
+    - name: give permission to k8s.sh
+      shell: chmod 744 k8s.sh
+      args:
+        chdir: /home/ubuntu/bash
+
+    - name: run k8s.sh
+      shell: ./k8s.sh
+      args:
+        chdir: /home/ubuntu/bash
+
